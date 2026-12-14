@@ -41,14 +41,23 @@ server/                 notes for the planned hosted and local controller server
 
 `apps/protect-android/MILESTONE_*.txt` record what each build added, and `STRUCTURE_NOTES.md` explains the layered code layout (core, design, domain, data, service, receiver, feature, navigation, di).
 
-## Build and try it
+## Install
 
-1. Open `apps/protect-android` in Android Studio and let Gradle sync.
-2. Run it on a real phone, since SMS and location are the point.
+There is no ready-made APK yet, so you build the app yourself. You need [Android Studio](https://developer.android.com/studio) and a real Android phone.
+
+1. Clone this repository, open `apps/protect-android` in Android Studio and let Gradle sync.
+2. Turn on USB debugging on the phone, plug it in and press **Run**.
 3. Grant the SMS, location and notification permissions.
-4. Set the trusted controller number inside the app before testing any SMS command.
+4. Turn off battery optimization for Auralis, so Android does not stop it.
 
-The SMS command words are fixed development values in `SmsCommandStore.kt`. Change them before you rely on the app on a phone you care about.
+## How to use
+
+1. Set the trusted controller number inside the app. Messages from any other number are ignored.
+2. Change the fixed SMS command words in `SmsCommandStore.kt` before you rely on the app.
+3. Try it once while you still have the phone: send the boot command from the trusted phone.
+4. If the phone goes missing, send the boot command again, then use the status, snapshot and report commands.
+5. On the same Wi-Fi or hotspot, the browser control panel gives live status, the evidence report and the ring.
+6. Send the stop command when you have the phone back.
 
 ## Responsible use
 
